@@ -4,6 +4,10 @@ A standalone native Hermes plugin named **`game-dev`**: read-only project inspec
 
 Godot-first development guidance, engine-aware checklists, and general asset/release discipline. The plugin uses **Python's standard library only**; it does not bundle or download an engine, editor, asset pack, or model.
 
+## Try a practice scene: Night Post
+
+New to Godot lighting? You can try this **Nous Game Studio** lesson without installing either Hermes plugin. [Download the repository ZIP](https://github.com/123mikeyd/hermes-game-dev/archive/refs/heads/main.zip), extract it, then open `nous-game-studio/doorway-practice.html` in your browser. The card includes the editable practice project for Godot 4. GitHub’s HTML file viewer shows source, not the interactive card.
+
 ## Install
 
 In a Hermes terminal:
