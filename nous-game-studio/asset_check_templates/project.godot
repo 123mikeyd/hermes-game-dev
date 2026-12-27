@@ -1,0 +1,12 @@
+config_version=5
+[application]
+config/name="Quayside | Static asset review"
+run/main_scene="res://lab.tscn"
+config/use_custom_user_dir=false
+[display]
+window/size/viewport_width=980
+window/size/viewport_height=560
+window/stretch/mode="canvas_items"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.065,0.105,0.14,1)

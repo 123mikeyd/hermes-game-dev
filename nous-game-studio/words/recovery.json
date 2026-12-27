@@ -1,0 +1,24 @@
+{
+  "paths": [
+    {
+      "cue": "\\b(punch|strike|hit|attack|kick|glove|swing|punches)\\b",
+      "question": "What should the player see or feel at the moment of the strike?",
+      "lead": "Focus the change on this beat:"
+    },
+    {
+      "cue": "\\b(entrance|doorway|light|lighting|lights|shadows|haze|rim|lit|spotlight)\\b",
+      "question": "What should the player notice first?",
+      "lead": "Direct the player’s attention to this:"
+    }
+  ],
+  "default": {
+    "question": "What should the player notice or feel differently in that moment?",
+    "lead": "Aim for this observable result:"
+  },
+  "scope": "Keep the change within the original request:",
+  "guard": "Leave everything else as it is.",
+  "distance": "\\b(?:don t|do not|never) (?:send|push|knock|move) (?:the |my )?(?:other )?(?:fighter|target|opponent|enemy|them) (?:any )?(?:further|farther|farther back|further back)\\b",
+  "directive": "^(?:hold|keep|show|make|let|leave|pause|brighten|dim|draw|shift|move|highlight|slow|shorten|reduce|ease|wait|delay|emphasize|focus|add|remove)\\b",
+  "visual_fragment": "^((?:his|her|their|its|the) (?:face|eyes|hands|outline|silhouette) (?:when|as|while) [^.!?]+)([.!]?)$",
+  "already_fine": "^(the (?:room|lighting|camera|background|fog|timing|damage|knockback|movement|animation)) (?:looks|feels|is) (?:fine|good|right)(?: already| as is)?[.!]?$"
+}

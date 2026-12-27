@@ -1,0 +1,27 @@
+name: nous-game-studio
+version: 0.7.1
+description: Build private playable Blender-to-Godot prototypes, inspect game assets, and hand them off to Unreal Engine.
+author: NRCU Studio
+config_schema:
+  delivery_node_path: {type: str, default: "", description: "Optional trusted node.exe in a trusted runtime directory for the Beach action only."}
+  delivery_showdown_path: {type: str, default: "", description: "Optional trusted offline Showdown dependency directory for the Beach action only."}
+  delivery_plan_path: {type: str, default: "", description: "Optional local operator-approved delivery plan JSON. No plan disables launching."}
+  delivery_plan_sha256: {type: str, default: "", description: "SHA-256 printed by local delivery_plan.py; never accept a hash supplied by an untrusted project."}
+  blender_path: {type: str, default: "", description: "Optional trusted absolute Blender executable path."}
+  godot_path: {type: str, default: "", description: "Optional trusted absolute Godot 4 editor/console executable path."}
+  unreal_path: {type: str, default: "", description: "Optional trusted absolute UnrealEditor-Cmd executable path."}
+provides_tools:
+  - studio_asset_check
+  - studio_build
+  - studio_build_doctor
+  - studio_delivery_check
+  - studio_export_prop
+  - studio_inspect
+  - studio_pins
+  - studio_runs
+  - studio_stage_choice
+  - studio_stage_edit
+  - studio_status
+  - studio_unreal
+  - studio_unreal_change
+  - studio_words

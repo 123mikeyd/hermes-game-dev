@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>What’s that called? · Nous Game Studio</title>
+<style>
+:root{color-scheme:dark;--ink:#f3f0df;--muted:#bdc6b7;--bg:#101717;--panel:#18221f;--line:#536358;--gold:#f3ca77;--mint:#98d8c0;--mono:Consolas,'Courier New',monospace;--sans:'Segoe UI',Tahoma,sans-serif;--serif:Georgia,'Times New Roman',serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.48 var(--sans)}main{max-width:60rem;margin:auto;padding:0 clamp(1rem,4vw,3rem) 3rem}header{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.95rem 0}.eyebrow,header,figcaption b{font:600 .75rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}header span:last-child{color:var(--muted)}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;text-wrap:balance}h1{font-size:clamp(2.45rem,6vw,4.35rem);margin:1.55rem 0 .5rem}h2{font-size:clamp(1.65rem,3.3vw,2.3rem);margin:.55rem 0 .75rem}p{color:var(--muted);margin:.45rem 0 1rem}form{padding:1.25rem 0 1.55rem;border-bottom:1px solid var(--line)}label{display:block;margin-bottom:.45rem;font-weight:650}.queryrow{display:flex;gap:.5rem}input,textarea,button{font:inherit;border:1px solid var(--line);border-radius:4px}input,textarea{background:#0c1312;color:var(--ink);padding:.65rem .85rem;min-width:0}input{flex:1;width:100%}input::placeholder{color:#a7b3a6}button{background:var(--panel);color:var(--ink);cursor:pointer;padding:.62rem .95rem;min-height:44px}button:hover{border-color:var(--gold)}button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex='-1']:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.primary{background:var(--gold);color:#1f2018;font-weight:700;border-color:transparent}.helper{font-size:.9rem;margin:.55rem 0 0}.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:1rem 0}.bar p{margin:0}#choices{display:grid;gap:0}#choices button{background:none;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left;display:grid;grid-template-columns:minmax(8rem,1fr) 2fr auto;gap:.8rem;align-items:center;padding:.8rem .4rem}#choices button:hover,#choices button[aria-pressed=true]{background:var(--panel)}#choices strong{font:normal 1.28rem/1.2 var(--serif)}#choices span{color:var(--muted)}#choices i{font:normal 1.3rem var(--sans);color:var(--gold)}[hidden]{display:none!important}section,article,textarea,button{overflow-wrap:anywhere}
+@media(max-width:580px){.queryrow{flex-direction:column}#choices button{grid-template-columns:1fr auto;gap:.3rem}#choices span{grid-column:1;grid-row:2}#choices i{grid-column:2;grid-row:1/3}header{gap:.4rem}h1{margin-top:1.25rem}}
+#detail{padding:1rem 0;border-top:1px solid var(--line)}#detail p.eyebrow{margin:0;color:var(--gold)}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1.2rem 0}figure{margin:0;padding:.85rem 1rem;background:var(--panel);border:1px solid var(--line)}figure p{margin:.65rem 0 .15rem;color:var(--ink)}figcaption b{color:var(--muted)}figure:nth-child(2) b{color:var(--mint)}textarea{display:block;width:100%;resize:vertical;min-height:5.75rem}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;margin:.9rem 0}#copied{color:var(--mint)}details{border-top:1px solid var(--line);margin-top:1.25rem}summary{cursor:pointer;width:fit-content;padding:.7rem .2rem;min-height:44px}#source{font-size:.93rem}.bar:has(+ #choices[hidden]){display:none}@media(max-width:640px){.pair{grid-template-columns:1fr}#detail{margin-top:1rem}}
+figure svg{display:block;width:100%;height:auto;margin-top:.5rem}.study{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;padding:0 0 1.15rem;margin-bottom:1.15rem;border-bottom:1px solid var(--line)}#frame{display:block;font-size:.93rem;color:var(--muted)}
+#filter{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;max-width:100%}#filter label{margin:0}select{font:inherit;min-height:44px;max-width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:.35rem .6rem}select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+#lighting{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:clamp(.8rem,2vw,1.65rem);margin:1rem 0;background:#131d1b}#lighting h2{margin:.35rem 0}#lighting .compare,.lookstrip{display:grid;gap:.55rem}#lighting .compare{grid-template-columns:1fr 1fr;margin:.9rem 0}.lookstrip{grid-template-columns:repeat(3,minmax(0,1fr))}#lighting img{display:block;width:100%;height:auto;border-radius:3px}#lighting figure{padding:.45rem}.lookstrip button{padding:.35rem;text-align:left}.lookstrip span{display:block;padding:.25rem;font-weight:650}.lookstrip [aria-pressed=true]{border:2px solid var(--mint)}button:disabled{opacity:.5;cursor:default}#lighting[hidden],#lighting [hidden]{display:none}#light-entry{margin:.8rem 0 0}@media(max-width:520px){.lookstrip{grid-template-columns:1fr}.lookstrip button{display:flex;align-items:center;gap:.65rem}.lookstrip img{width:36%}#lighting .compare{grid-template-columns:1fr}}
+#notebook{border-block:1px solid var(--line);padding:.65rem 0;overflow-wrap:anywhere}#pin-title{font-size:1.4rem;margin:.25rem 0}#notebook details{margin:.5rem 0 0}#pin-status:empty,#pin-list:empty{display:none}#pin-list{padding-left:1.3rem}#pin-list li{padding:.25rem 0}#pin-list button{font-size:.875rem}#add-pin{white-space:nowrap}#new-pin{min-height:44px}.pin-review{margin-top:.8rem;display:grid;gap:.45rem}.pin-review>button{justify-self:start}.pin-review textarea{min-height:8rem}.pin-conflict{border-left:3px solid var(--gold);padding:.4rem .75rem;background:var(--panel);overflow-wrap:anywhere}.pin-conflict p{color:var(--ink)}.pin-conflict button{margin:0 .4rem .35rem 0}
+[hidden]{display:none!important}#reject{margin:1rem 0;color:var(--mint)}#recovery{border-top:2px solid var(--mint);margin-top:1rem;padding:1rem 0}#original-note{white-space:pre-wrap;overflow-wrap:anywhere}#recovery .actions{margin-bottom:0}</style></head><body><main>
+<header><span>Nous Game Studio</span><span>Creator’s field guide</span></header>
+<h1>What’s that called?</h1><p>Describe what you want the player to feel. Find the game-design term and turn it into a brief.</p>
+<section id="notebook" aria-labelledby="pin-title">
+<h2 id="pin-title">Project notes</h2>
+<p class="helper">Want a detail to carry into the next brief? Open a notebook in this browser. Only notes you pin are saved, never your requests or drafts.</p>
+<details id="projects"><summary id="project-summary">Choose a project</summary>
+<label for="new-project">New project name</label><div class="queryrow"><input id="new-project" maxlength="80" autocomplete="off"><button id="create-project">Create project</button></div>
+<div class="actions"><label for="saved-projects">Saved projects</label><select id="saved-projects"></select><button id="open-project">Open project</button></div>
+<p class="helper">Moving notes from chat or another browser? Give the copy a new project name above, then choose the exported file. The two copies won’t stay in sync.</p>
+<label for="pin-file">Notes file</label><div class="queryrow"><input id="pin-file" type="file" accept=".json,application/json"><button id="import-pins">Import as new project</button></div></details>
+<div id="opened-project" hidden><div class="actions"><strong id="active-project"></strong><button id="export-pins">Export notes</button><button id="close-project">Close project</button></div>
+<p class="helper">Export a separate JSON copy for chat. Closing or switching clears unsaved drafts, but keeps your pinned notes.</p>
+<ul id="pin-list" aria-label="Pinned notes"></ul><label for="new-pin">What should stay the same?</label><div class="queryrow"><textarea id="new-pin" rows="1" placeholder="For example: Keep the room lighting unchanged." autocomplete="off"></textarea><button id="add-pin">Keep this part</button></div>
+<details id="own-change"><summary>Write a change in your own words</summary><label for="direct-change">What do you want to change?</label><textarea id="direct-change" rows="2"></textarea><div class="actions"><button id="copy-direct">Copy my change brief</button><span id="direct-status" aria-live="polite"></span></div></details></div>
+<p class="helper" id="pin-status" aria-live="polite"></p></section>
+<form id="lookup"><label for="query">Describe the moment</label><div class="queryrow"><input id="query" type="text" maxlength="700" placeholder="Teknium’s punch needs more weight" autocomplete="off" aria-describedby="hint"><button class="primary" type="submit">Find the term</button></div><p class="helper" id="hint">Type or use your keyboard’s dictation. This page doesn’t record or send anything.</p></form>
+<p><a style="color:var(--mint)" href="doorway-practice.html">Where is that in my engine? · Godot doorway lighting</a></p>
+<button id="light-entry" type="button" aria-controls="lighting">Show me the difference: lighting</button>
+<section id="lighting" hidden aria-labelledby="lab-title"><span class="eyebrow">Field study 01 · Lighting</span><h2 tabindex="-1" id="lab-title">Pick the look, not the word.</h2><p>Same subject, camera and exposure. Select a thumbnail to compare it with the neutral render.</p><div class="lookstrip" id="looks"></div><div class="compare" hidden><figure><img id="base-plate" alt="Reference scene under neutral lighting"><figcaption>Neutral reference</figcaption></figure><figure><img id="look-plate" alt=""><figcaption id="look-caption"></figcaption></figure></div><div class="actions"><button class="primary" id="choose-look" disabled>That’s the one</button><button id="close-lab">Back to guide</button></div></section>
+<div class="bar"><p role="status" id="status">Have a term in mind?</p><div id="filter" hidden><label for="category">Category</label><select id="category"><option value="">All categories</option></select></div><button id="browse" type="button">Browse terms</button></div>
+<section id="choices" aria-label="Term choices"></section>
+<button type="button" id="reject" hidden>None of these</button>
+<section id="recovery" aria-labelledby="recovery-title" hidden><span class="eyebrow">Director’s note</span><h2 id="recovery-title">Describe it your way.</h2><p id="original-note"></p>
+<div id="answer-step"><label id="follow-label" for="follow"></label><textarea id="follow" rows="2" maxlength="700"></textarea><div class="actions"><button type="button" class="primary" id="make-note" disabled>Draft my brief</button><button id="cancel-note">Back to suggestions</button></div></div>
+<div id="draft-step" hidden><label for="free-brief">Crew brief</label><textarea id="free-brief" rows="5"></textarea><p class="helper">Edit before sharing. Nothing has been sent or changed.</p><div class="actions"><button id="copy-note" class="primary">Copy crew brief</button><button id="revise-note">Edit my answer</button><span role="status" id="note-status"></span></div></div></section>
+<article id="detail" hidden aria-labelledby="term"><p class="eyebrow" id="group"></p><h2 tabindex="-1" id="term"></h2><p id="meaning"></p>
+<div class="pair"><figure><figcaption><b>Before</b></figcaption><div id="before-art"></div><p id="before"></p></figure><figure><figcaption><b>After</b></figcaption><div id="after-art"></div><p id="after"></p></figure></div>
+<div id="study" class="study" hidden><div><span class="eyebrow">Frame study</span><span id="frame" role="status"></span></div><button id="next" type="button">Next frame</button></div>
+<label for="brief">Your brief</label><textarea rows="3" id="brief" aria-describedby="brief-hint"></textarea><p class="helper" id="brief-hint">Edit it here, then paste it wherever you plan changes. Nothing is applied to a game.</p>
+<div class="actions"><button class="primary" id="copy">Copy brief</button><button id="back">Back to terms</button><span id="copied" role="status"></span></div>
+<details><summary>Term reference</summary><p id="source"></p><p id="reference"></p></details></article>
+</main><script type="application/json" id="catalog">__CATALOG_JSON__</script>
+<script type="application/json" id="recovery-rules">__RECOVERY_JSON__</script>
+<script type="application/json" id="pin-rules">__PIN_RULES_JSON__</script>
+<script type="application/json" id="intents">__INTENT_JSON__</script>
+<script type="application/json" id="plates">__PLATES_JSON__</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const entries = JSON.parse(el('catalog').textContent);
+const payload=el('intents').textContent.trim(),rules=payload.startsWith('[')?JSON.parse(payload):[];
+let activeRule=null,contrast='';
+const clean = s => s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function node(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;}
+const recRaw=el('recovery-rules').textContent.trim(),rec=recRaw.startsWith('{')?JSON.parse(recRaw):null;
+const weightTerms=['anticipation','hit-stop','knockback'];
+const stop=new Set('a an and as at be by can do for from i if in is it just like make me my of on or so some that the them then there they this to want when where with you'.split(' '));
+const keywords=s=>new Set(s.split(' ').filter(w=>w&&!stop.has(w)));
+function preserved(q,t){if(rec&&t.id==='knockback'&&new RegExp(rec.distance).test(q))return true;return [t.term,t.id].map(clean).filter(Boolean).some(name=>
+  new RegExp(`\\b(?:(?:no|avoid|without|don t add|(?:do not|don t|never) change|without changing) (?:the |any )?${name}|(?:leave|keep) (?:the )?${name} (?:alone|unchanged|the same))\\b`).test(q));}
+function match(raw){
+  const q=clean(raw), phrase=s=>s&&(` ${q} `).includes(` ${s} `);
+  activeRule=null;contrast='';
+  if(!q)return [];
+  const eligible=entries.filter(t=>!preserved(q,t));
+  const named=eligible.filter(t=>[t.term,t.id].some(s=>phrase(clean(s))));
+  if(named.length)return named.slice(0,3);
+  const byIds=ids=>ids.map(id=>eligible.find(t=>t.id===id)).filter(Boolean);
+  const exact=eligible.filter(t=>t.cues.some(c=>clean(c)===q));if(exact.length)return exact.slice(0,3);
+  activeRule=rules.find(r=>['topic','feel'].every(k=>r[k].split('|').some(phrase)));
+  if(activeRule){const keys=Object.keys(activeRule.choices),opts=byIds(keys);contrast=opts.length===keys.length?activeRule.question:'Which of these remaining effects should change?';return opts;}
+  if(/\bjump(?:ing)?\b/.test(q)){
+    const ids=[];
+    if(/\b(early|before|buffer|queue)\b/.test(q)&&/\b(land|landing|ground|floor|touchdown)\b/.test(q))ids.push('jump-buffering');
+    if(/\b(late|left|after|off|past)\b/.test(q)&&/\b(ledge|edge|platform)\b/.test(q))ids.push('coyote-time');
+    if(ids.length)return byIds(ids);
+  }
+  if(/\b(punch|punches|kick|strike|attack|hit|hits)\b/.test(q)&&/\b(heavy|heavier|heft|weight|weighty|impactful|weak)\b/.test(q))return byIds(weightTerms);
+  const words=keywords(q);
+  function score(s){if(s===q)return 10;if(phrase(s))return 4.5;const keys=keywords(s),both=[...keys].filter(k=>words.has(k)).length;
+    return both<2?0:3.5*(both/keys.size)*Math.pow(both/words.size,.4);}
+  const ranked=eligible.map(t=>({t,score:Math.max(0,...[t.term,t.id,...t.cues].map(clean).map(score))})).sort((a,b)=>b.score-a.score);
+  return ranked.filter(r=>r.score>=Math.max(1.3,ranked[0].score-.48)).slice(0,3).map(r=>r.t);
+}
+/* Original three-beat diagrams. Both sides use the same camera and clock. */
+const beats=new Map([
+  ['anticipation', [['Ready','No warning','Strike'],['Ready','Glove winds back','Strike']]],
+  ['hit-stop', [['Contact','Pull back','Recover'],['Contact','Hold contact','Pull back']]],
+  ['knockback', [['Contact','Target stays','No separation'],['Contact','Target slides','More separation']]],
+  ['coyote-time', [['Leave ledge','Press jump','Keep falling'],['Leave ledge','Press jump','Rise past edge']]],
+  ['jump-buffering', [['Early press','Land','Press was lost'],['Early press','Land','Jump on landing']]]
+]);
+const ns='http://www.w3.org/2000/svg',gold='#f3ca77',mint='#98d8c0',dark='#101717';
+const studyNotes=new Map([
+  ['anticipation',['The glove goes from ready to impact with no warning.','The glove draws back first. Contact still comes on the same beat.']],
+  ['hit-stop',['The glove touches the block, then immediately retracts.','The glove and block hold at contact for one beat before the glove retracts.']],
+  ['knockback',['The punch lands, but the block stays put.','The same punch sends the block sliding away.']],
+  ['coyote-time',['The runner presses jump just past the edge and falls.','The same late press still starts a ground jump.']],
+  ['jump-buffering',['The runner presses jump just before landing. The press is lost.','The press is remembered. The runner jumps as soon as they land.']]
+]);
+function mark(parent,tag,attrs){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));parent.append(e);return e;}
+function box(p,x,y,w,h,fill,r=0){return mark(p,'rect',{x,y,width:w,height:h,rx:r,fill});}
+function path(p,d,color,width=2){return mark(p,'path',{d,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'});}
+function lettering(p,x,y,text){mark(p,'text',{x,y,fill:'#e0e5d9','font-family':'Consolas,monospace','font-size':13}).textContent=text;}
+function puppet(g,x,y,pose){
+  const body=mark(g,'g',{transform:`translate(${x} ${y})`});
+  const wind=pose==='wind',strike=pose==='strike';
+  path(body,'M-6 -2 l-4 9 h-6 M5 -2 l5 9 h6',gold,4);
+  const top=mark(body,'g',{transform:`rotate(${wind?-19:strike?12:0} 0 0)`});
+  box(top,-10,-28,20,28,gold,4);box(top,-9,-43,20,14,gold,4);box(top,1,-39,9,3,dark,1);
+  const hand=wind?-20:strike?38:16;
+  path(top,`M2 -23 L${wind?-13:12} -17 L${hand} -22`,dark,7);
+  path(top,`M2 -23 L${wind?-13:12} -17 L${hand} -22`,gold,4);box(top,hand-4,-28,11,10,gold,2);
+}
+function drawCombat(g,id,side,i){
+  const anticipation=id==='anticipation',hold=id==='hit-stop',knock=id==='knockback';
+  const contact=anticipation?i===2:hold?(i===0||(side&&i===1)):i===0;
+  const targetX=156+(knock&&side?[0,22,49][i]:0);
+  path(g,'M29 94 H241','#6d8173');for(let x=36;x<240;x+=12)path(g,`M${x} 95 v3`,'#47594e',1);
+  box(g,targetX,51,24,42,mint,3);box(g,targetX+2,59,20,3,'#3c6659');box(g,targetX+2,81,20,3,'#3c6659');
+  puppet(g,contact?108:103,86,contact?'strike':anticipation&&side&&i===1?'wind':'guard');
+  if(contact)path(g,'M153 57 l-2 -7 m5 6 l3 -7 m-4 21 l3 5',gold);
+  if(knock&&side&&i>0){path(g,`M155 75 H${targetX-4} M${targetX-11} 72 l7 3 -7 3`,mint);}
+}
+function drawJump(g,id,side,i){
+  const ledge=id==='coyote-time',top=ledge?71:94;
+  box(g,ledge?17:18,top,ledge?96:232,7,'#607368',1);
+  for(let x=22;x<(ledge?108:245);x+=12)path(g,`M${x} ${top+9} l-4 4`,'#486052',1);
+  const x=ledge?[109,134,159][i]:[109,123,141][i];
+  const y=ledge?[top-8,top-4,side?top-32:top+19][i]:[top-30,top-8,side?top-42:top-8][i];
+  const tap=ledge?i===1:i===0;
+  puppet(g,x,y,'guard');
+  if(tap){box(g,x+27,16,56,20,'#29483e',4);lettering(g,x+34,31,'JUMP');}
+  if(i===2&&(ledge||side)){const d=side?-18:16;path(g,`M${x-22} ${y-8} v${d} m-4 ${side?5:-5} l4 ${side?-5:5} 4 ${side?5:-5}`,mint);}
+}
+let currentId='',currentFrame=0;
+function drawStudy(){
+  const labels=beats.get(currentId);el('study').hidden=!labels;
+  for(const [side,where] of ['before-art','after-art'].entries()){
+    const host=el(where);host.replaceChildren();if(!labels)continue;
+    const label=labels[side][currentFrame],svg=mark(host,'svg',{viewBox:'0 0 270 132',role:'img','aria-label':`${side?'After':'Before'}, frame ${currentFrame+1}: ${label}`});
+    box(svg,0,0,270,132,'#111a18',3);
+    for(let x=12;x<265;x+=12)for(let y=10;y<101;y+=12)box(svg,x,y,1,1,'#425248');
+    if(weightTerms.includes(currentId))drawCombat(svg,currentId,side,currentFrame);else drawJump(svg,currentId,side,currentFrame);
+    lettering(svg,12,122,`0${currentFrame+1}  ${label}`);
+  }
+  el('frame').textContent=labels?`Frame ${currentFrame+1} of 3 · ${labels[0][currentFrame]} / ${labels[1][currentFrame]}`:'';
+}
+el('next').addEventListener('click',()=>{currentFrame=(currentFrame+1)%3;drawStudy();});
+let selectedButton, draftKey;
+const plateText=el('plates').textContent.trim(),plates=plateText.startsWith('{')?JSON.parse(plateText):{};
+const looks={'low-key-lighting':'Deep side shadows','rim-lighting':'A bright outline','volumetric-fog':'Light beams in haze'};
+let selectedLook=null,fromLab=false;
+function lightOpen(keys,focus){
+  resetRecovery(true);
+  selectedLook=null;el('choose-look').disabled=true;el('lighting').querySelector('.compare').hidden=true;
+  el('looks').replaceChildren();el('lighting').hidden=false;el('light-entry').hidden=true;
+  for(const key of keys){const b=node('button'),i=node('img');i.src=plates[key];i.alt='';b.type='button';b.dataset.look=key;b.setAttribute('aria-pressed','false');b.append(i,node('span',looks[key]));
+    b.onclick=()=>{selectedLook=key;for(const other of el('looks').children)other.setAttribute('aria-pressed',String(other===b));el('base-plate').src=plates.neutral;el('look-plate').src=plates[key];el('look-plate').alt=looks[key]+' on the same subject';el('look-caption').textContent=looks[key];el('lighting').querySelector('.compare').hidden=false;el('choose-look').disabled=false;};el('looks').append(b);}
+  if(focus)el('lab-title').focus();
+}
+function hideLab(){el('lighting').hidden=true;el('light-entry').hidden=!plates.neutral;fromLab=false;}
+function allLooks(){return Object.keys(looks).filter(k=>entries.some(e=>e.id===k&&!preserved(clean(asked),e)));}
+el('light-entry').onclick=()=>{el('detail').hidden=true;lightOpen(allLooks(),true);};
+el('close-lab').onclick=()=>{hideLab();el('light-entry').focus();};
+el('choose-look').onclick=()=>{if(!selectedLook)return;const t=entries.find(e=>e.id===selectedLook);inspect(t,el('choose-look'));fromLab=true;};
+const drafts = new Map();
+function inspect(t,button){
+  hideLab();
+  selectedButton=button;draftKey=JSON.stringify([asked,t.id]);currentId=t.id;currentFrame=0;drawStudy();
+  for(const field of ['term','group','meaning','before','after','source'])el(field).textContent=t[field];
+  const scope=asked.match(/\b([\p{L}][\p{L}\p{N}_-]{0,35})[’']s (punch|attack|strike|kick)\b/iu);
+  const subject=scope?`${scope[1]}’s ${scope[2]}`:'this strike';
+  const directions=new Map([
+    ['anticipation',`Draw the glove back during the existing lead-in to ${subject}; keep contact timing, damage and reach unchanged.`],
+    ['hit-stop',`At contact on ${subject}, hold the striker and target for a brief beat; leave misses, damage and knockback unchanged.`],
+    ['knockback',`On a clean hit from ${subject}, push the target slightly farther back; keep damage, contact timing and other moves unchanged.`]
+  ]);
+  const custom=scope||/\b(punch|kick|strike|attack|hit)\b/i.test(asked);
+  const guard=entries.filter(e=>preserved(clean(asked),e)).map(e=>e.term.toLowerCase());
+  el('brief').value=drafts.get(draftKey)??(((custom&&directions.get(t.id))||activeRule?.choices[t.id]||t.brief)+(guard.length?` Preserve ${guard.join(', ')}.`:''));
+  editors.get('brief').sources=drafts.has(draftKey)?[]:[asked];renderReview('brief');
+  if(beats.has(t.id)){
+    el('before').textContent=studyNotes.get(t.id)[0];el('after').textContent=studyNotes.get(t.id)[1];
+  }
+  el('reference').textContent=`Catalog example: ${t.before} → ${t.after}`;
+  const sources=new Map([['lauren','Lauren Tan’s game-design list'],['ziwen','Ziwen’s technical vocabulary sheet'],['celeste','Maddy Thorson · Celeste & Forgiveness'],['studio','Nous Game Studio · original entry']]);
+  el('source').textContent=sources.get(t.source)||t.source;
+  el('copied').textContent='';el('detail').querySelector('details').open=false;
+  el('choices').hidden=true;el('detail').hidden=false;el('term').focus();
+}
+el('back').addEventListener('click',()=>{el('detail').hidden=true;el('choices').hidden=false;if(fromLab){const prev=currentId;fromLab=false;lightOpen(allLooks(),false);const b=el('looks').querySelector(`[data-look="${prev}"]`);if(b){b.click();b.focus();}}else selectedButton.focus();});
+el('brief').addEventListener('input',()=>{drafts.set(draftKey,el('brief').value);el('copied').textContent='';});
+async function copyText(field,status){
+  if(!field.value.trim()){status.textContent='Write a brief first.';field.focus();return;}
+  try{await navigator.clipboard.writeText(field.value);status.textContent='Brief copied.';}
+  catch{field.focus();field.select();status.textContent='Text selected. Use your device’s Copy command.';}
+}
+function showChoices(list,message){
+  resetRecovery(Boolean(asked));
+  hideLab();
+  el('choices').hidden=false;el('detail').hidden=true;el('status').textContent=message;el('choices').replaceChildren();
+  list.forEach(t=>{const b=node('button');b.type='button';b.dataset.term=t.id;b.addEventListener('click',()=>inspect(t,b));
+    b.append(node('strong',t.term),node('span',t.meaning));const arrow=node('i','→');arrow.setAttribute('aria-hidden','true');b.append(arrow);el('choices').append(b);});
+}
+let asked='',recoveryOrigin='',noteKey='',wasLight=false;
+const answerHistory=new Map(),noteHistory=new Map();
+function resetRecovery(offer){el('recovery').hidden=true;el('reject').hidden=!offer||!rec;}
+function showAnswer(){el('draft-step').hidden=true;el('answer-step').hidden=false;el('make-note').disabled=!el('follow').value.trim();el('follow').focus();}
+el('reject').onclick=()=>{
+  wasLight=!el('lighting').hidden;recoveryOrigin=asked||(wasLight?'Lighting':'');
+  const mode=rec.paths.find(v=>new RegExp(v.cue).test(clean(recoveryOrigin)))||rec.default;
+  el('follow-label').textContent=mode.question;el('original-note').textContent=asked?'Your request: '+asked:'Lighting study';
+  el('follow').value=answerHistory.get(recoveryOrigin)||'';hideLab();el('light-entry').hidden=true;el('choices').hidden=true;el('detail').hidden=true;el('reject').hidden=true;
+  el('status').textContent='No term selected.';el('recovery').hidden=false;showAnswer();
+};
+el('follow').oninput=()=>{answerHistory.set(recoveryOrigin,el('follow').value);el('make-note').disabled=!el('follow').value.trim();};
+el('make-note').onclick=()=>{const a=el('follow').value.trim();if(!a)return;
+  const mode=rec.paths.find(v=>new RegExp(v.cue).test(clean(recoveryOrigin)))||rec.default;
+  noteKey=JSON.stringify([recoveryOrigin,a]);const parts=[a.split(/(?<=[.!?])\s+/).map((s,n)=>{
+    const fine=s.match(new RegExp(rec.already_fine,'i')),focus=s.match(new RegExp(rec.visual_fragment,'i'));
+    if(fine)return 'Keep '+fine[1].toLowerCase()+' unchanged.';
+    if(focus)return 'Draw attention to '+focus[1][0].toLowerCase()+focus[1].slice(1)+'.';
+    return (!n&&!new RegExp(rec.directive,'i').test(s)?mode.lead+' ':'')+s;
+  }).join(' ')];if(asked)parts.push(rec.scope+' '+asked);parts.push(rec.guard);
+  el('free-brief').value=noteHistory.get(noteKey)??parts.join('\n\n');editors.get('free-brief').sources=noteHistory.has(noteKey)?[]:[asked,a];renderReview('free-brief');el('note-status').textContent='';el('answer-step').hidden=true;el('draft-step').hidden=false;el('free-brief').focus();};
+el('free-brief').oninput=()=>{noteHistory.set(noteKey,el('free-brief').value);el('note-status').textContent='';};
+el('revise-note').onclick=showAnswer;
+el('cancel-note').onclick=()=>{el('query').value=asked;el('lookup').requestSubmit();if(wasLight&&el('lighting').hidden)lightOpen(allLooks(),true);el('reject').focus();};
+
+el('lookup').addEventListener('submit',e=>{e.preventDefault();asked=el('query').value.trim();el('filter').hidden=true;el('browse').hidden=false;const list=match(asked);
+  showChoices(list,list.length>1?'Which part of the moment do you mean?':list.length?'One possible term. Open it to compare.':asked?'No clear match. Try describing what happens on screen, or browse the terms.':'Describe a moment first, or browse the terms.');
+  if(list.length&&contrast)el('status').textContent=contrast;
+  const visual=list.filter(t=>looks[t.id]).map(t=>t.id);
+  if(plates.neutral && visual.length && visual.length===list.length)lightOpen(visual,true);else if(list.length)el('choices').querySelector('button').focus();
+});
+for(const group of [...new Set(entries.map(t=>t.group))].sort()){const option=node('option',group);option.value=group;el('category').append(option);}
+function browse(){asked='';activeRule=null;const group=el('category').value,list=entries.filter(t=>!group||t.group===group).sort((a,b)=>a.term.localeCompare(b.term));
+  showChoices(list,`${list.length} ${list.length===1?'term':'terms'} · Choose one to compare.`);el('filter').hidden=false;el('browse').hidden=true;}
+el('browse').addEventListener('click',()=>{el('category').value='';browse();el('category').focus();});
+el('category').addEventListener('change',browse);
+const bookPrefix='nous-crew-notebook/1:',bookKey=name=>bookPrefix+name;
+const pinFormat='nous-crew-pins/1';
+const lineBreakOrControl=/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/u;
+const trimmedNote=text=>lineBreakOrControl.test(text)?'':text.trim();
+function validNotes(notes){return Array.isArray(notes)&&notes.length<=16&&new Set(notes).size===notes.length&&notes.every(n=>
+  typeof n==='string'&&n.length>0&&trimmedNote(n)===n&&[...n].length<=240);}
+let book=null,pins=[];
+const editors=new Map();
+const ruleText=el('pin-rules').textContent.trim();
+const pinRules=ruleText.startsWith('[')?JSON.parse(ruleText).map(r=>[new RegExp(r.keep,'i'),new RegExp(r.oppose,'i')]):[];
+function actionButton(text,act){const b=node('button',text);b.type='button';b.onclick=act;return b;}
+function attachReview(id,copy,status){
+  const field=el(id),wrap=node('div'),label=node('label','Brief to share'),preview=node('textarea');
+  const conflict=node('div'),warning=node('p'),help=node('p','Read your notes against the change. The workbook can flag some contradictions, not every one.');
+  wrap.className='pin-review';conflict.className='pin-conflict';warning.setAttribute('aria-live','polite');help.className='helper';
+  const goToNote=actionButton('Go to pinned notes',()=>{});
+  conflict.append(warning,actionButton('Keep note and revise change',()=>field.focus()),goToNote);
+  if(id!=='direct-change')wrap.append(actionButton('Pin a detail from this brief',()=>{
+    const entry=el('new-pin');if(!entry.value)entry.value=field.value.slice(field.selectionStart,field.selectionEnd);
+    notifyBook('Review or write one detail, then choose Keep this part.');entry.focus();}));
+  preview.id=id+'-preview';preview.readOnly=true;label.htmlFor=preview.id;wrap.append(conflict,label,preview,help);wrap.hidden=true;
+  el(copy).parentElement.before(wrap);editors.set(id,{field,wrap,preview,label,conflict,warning,goToNote,copy:el(copy),sources:[]});
+  field.addEventListener('input',()=>{editors.get(id).sources=[];el(status).textContent='';renderReview(id);});
+  el(copy).onclick=()=>{renderReview(id);if(!el(copy).disabled)copyText(book!==null?preview:field,el(status));};
+}
+function renderReview(id){const {field,wrap,preview,label,conflict,warning,goToNote,copy,sources}=editors.get(id);wrap.hidden=book===null;
+  const changes=[field.value,...sources].map(clean),hits=pins.filter(note=>pinRules.some(([keep,oppose])=>keep.test(clean(note))&&changes.some(c=>oppose.test(c))));
+  conflict.hidden=!hits.length;label.hidden=preview.hidden=Boolean(hits.length);
+  goToNote.onclick=()=>el('pin-list').children[pins.indexOf(hits[0])]?.querySelector('button')?.focus();
+  warning.textContent=hits.length?'This request or draft may contradict a pinned note: '+hits.map(n=>'“'+n+'”').join(' · ')+'. Revise the change, or replace or remove that note in your notebook.':'';
+  copy.disabled=book!==null&&(Boolean(hits.length)||!field.value.trim());
+  preview.value=wrap.hidden||copy.disabled?'':'Keep:\n'+(pins.map(n=>'- '+n).join('\n')||'(No pinned notes)')+'\n\nChange:\n'+field.value;}
+attachReview('brief','copy','copied');attachReview('free-brief','copy-note','note-status');
+attachReview('direct-change','copy-direct','direct-status');
+const notifyBook=message=>{el('pin-status').textContent=message;};
+function listBooks(){
+  const select=el('saved-projects');select.replaceChildren();
+  try{for(const name of Object.keys(localStorage).filter(k=>k.startsWith(bookPrefix)).map(k=>k.slice(bookPrefix.length)).sort())select.append(new Option(name,name));}
+  catch{notifyBook('Browser storage is unavailable. You can still draft without a notebook.');}
+  select.disabled=el('open-project').disabled=!select.length;
+}
+function pinRow(text){const item=node('li'),label=node('span',text),edit=node('div'),input=node('textarea');
+  label.className='pin-text';input.rows=2;input.setAttribute('aria-label','Replacement note');edit.hidden=true;edit.className='actions';
+  const replace=actionButton('Replace',()=>{edit.hidden=false;input.value=text;input.focus();});
+  edit.append(input,actionButton('Save replacement',()=>{const next=trimmedNote(input.value);if(!next||pins.includes(next)){notifyBook('Choose a distinct, single-line replacement note.');return;}
+    if(savePins(pins.map(n=>n===text?next:n)))notifyBook('Note replaced.');}),actionButton('Cancel',()=>{edit.hidden=true;replace.focus();}));
+  item.append(label,' ',replace,' ',actionButton('Remove',()=>{if(savePins(pins.filter(n=>n!==text)))notifyBook('Note removed.');}),edit);return item;}
+function showPins(){el('pin-list').replaceChildren(...pins.map(pinRow));
+  for(const id of editors.keys())renderReview(id);}
+function switchBook(name,notes){
+  if(book!==null && book!==name){drafts.clear();answerHistory.clear();noteHistory.clear();
+    for(const editor of editors.values())editor.sources=[];
+    for(const id of ['query','brief','follow','free-brief','direct-change'])el(id).value='';
+    el('own-change').open=false;el('direct-status').textContent='';
+    asked='';el('lookup').requestSubmit();}
+  book=name;pins=notes;showPins();el('opened-project').hidden=name===null;
+  el('active-project').textContent=name===null?'':'Open notebook: '+name;
+  el('project-summary').textContent=name===null?'Choose a project':'Switch or create a project';
+  el('new-project').value=el('new-pin').value=el('pin-file').value='';el('projects').open=false;notifyBook('');listBooks();
+}
+function createBook(name,notes){if(!name){notifyBook('Give your project a name first.');return;}
+  try{if(localStorage.getItem(bookKey(name))!==null){notifyBook('That notebook already exists. Open it below.');return;}
+    localStorage.setItem(bookKey(name),JSON.stringify(notes));switchBook(name,notes);}catch{notifyBook('Could not save the notebook. Check browser storage.');}}
+el('create-project').onclick=()=>createBook(el('new-project').value.trim(),[]);
+el('import-pins').onclick=async()=>{const file=el('pin-file').files[0],name=el('new-project').value.trim();
+  if(!file||!name){notifyBook('Choose a notes file and enter a new project name first.');return;}
+  try{if(file.size>65536)throw Error();const doc=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()));
+    if(doc?.format!==pinFormat||Object.keys(doc).length!==2||!validNotes(doc.notes))throw Error();
+    if(file===el('pin-file').files[0]&&name===el('new-project').value.trim())createBook(name,doc.notes);}
+  catch{notifyBook('Invalid notes file. Choose a version 1 crew pins export with up to 16 distinct, single-line notes of 240 characters or less. Nothing was imported.');}};
+el('export-pins').onclick=()=>{if(book===null)return;
+  const blob=new Blob([JSON.stringify({format:pinFormat,notes:pins},null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');
+  a.href=url;a.download=(book.replace(/[^\p{L}\p{N}_-]+/gu,'-')||'notebook')+'.crew-pins.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+el('open-project').onclick=()=>{const name=el('saved-projects').value;if(!name)return;
+  try{const notes=JSON.parse(localStorage.getItem(bookKey(name)));if(!validNotes(notes))throw Error();switchBook(name,notes);}
+  catch{notifyBook('Could not read this notebook. Its notes were not changed.');}};
+el('close-project').onclick=()=>switchBook(null,[]);
+function savePins(next){if(book===null)return false;
+  if(!validNotes(next)){notifyBook('Use up to 16 distinct notes. Each must be one line of 1–240 characters.');return false;}
+  try{if(localStorage.getItem(bookKey(book))!==JSON.stringify(pins)){notifyBook('This notebook changed elsewhere. Open it again before editing.');return false;}
+    localStorage.setItem(bookKey(book),JSON.stringify(next));}
+  catch{notifyBook('Could not save. Your notebook was not changed.');return false;}
+  pins=next;showPins();return true;}
+el('add-pin').onclick=()=>{const text=trimmedNote(el('new-pin').value);if(!text){notifyBook('Write one detail on a single line first.');return;}
+  if(savePins([...pins,text])){el('new-pin').value='';notifyBook('Note pinned.');}};
+window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith(bookPrefix))listBooks();});
+listBooks();
+if(location.hash==='#lighting'&&plates.neutral)lightOpen(allLooks(),true);
+else if(plates.neutral && location.hash.startsWith('#lighting=')){el('query').value=(new URLSearchParams(location.hash.slice(1)).get('lighting')||'').slice(0,700);el('lookup').requestSubmit();}
+</script></body></html>
