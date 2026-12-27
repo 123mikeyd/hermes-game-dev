@@ -1,0 +1,39 @@
+{
+  "schema": "studio.ue.placed-mesh/1",
+  "engine": "5.8.1",
+  "actor_id": "0ab968760dd25a3f65548550f1ecad61894126488042d0bb4eeecf555396fcd3",
+  "mesh_id": "6f98e45f8447b51f647c8f9a21791be45eb56f3e1552899bec73cf6a998f2f04",
+  "placement": [
+    200.0,
+    80.0,
+    30.0,
+    0.0,
+    -0.0,
+    0.21643961393810296,
+    0.9762960071199335,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "collision": {
+    "simple": 0,
+    "convex": 0,
+    "shape_hash": "3291522bfe4a997b1693fb84e19328e4d33e1ebefb526644754f1ecb9ab40f0f",
+    "responses": "16b16d27450a4e5b5efaca8c2af830af5dfcbf497aa0157186b693b371f407aa",
+    "trace": "CTF_USE_DEFAULT",
+    "profile": "BlockAll",
+    "enabled": "QUERY_AND_PHYSICS"
+  },
+  "slots": [
+    "493dda5803072c12e340a7b962727d9ea4982b5c8924a7071fed909b65f6e8ab"
+  ],
+  "bounds": [
+    -50.0,
+    -50.0,
+    -50.0,
+    50.0,
+    50.0,
+    50.0
+  ],
+  "triangles": 108
+}

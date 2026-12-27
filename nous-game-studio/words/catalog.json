@@ -1,0 +1,816 @@
+[
+  {
+    "id": "favor-the-shooter",
+    "term": "Favor the shooter",
+    "group": "Aim and impact",
+    "cues": [
+      "I hit them on my screen",
+      "lag ate my shot",
+      "count what the shooter saw",
+      "they were out of cover when I clicked"
+    ],
+    "meaning": "When two online players see different moments, the game can judge a shot against the target position the shooter saw.",
+    "before": "In the foam arena, a delayed tag misses a runner who was under the cursor.",
+    "after": "The same tag counts even though the runner has since reached the arch.",
+    "brief": "Judge foam tags against the shooter's recent view; cap how far back a tag can count and keep offline play unchanged.",
+    "source": "lauren"
+  },
+  {
+    "id": "bullet-magnetism",
+    "term": "Bullet magnetism",
+    "group": "Aim and impact",
+    "cues": [
+      "let a near miss count",
+      "nudge my shot toward the target",
+      "my aim was a hair off",
+      "help shots connect without moving the camera"
+    ],
+    "meaning": "The game steers a nearly on-target shot toward its mark without turning the player's view.",
+    "before": "A paint pellet skims the edge of a balloon and sails past.",
+    "after": "The same near-edge pellet bends just enough to pop it.",
+    "brief": "Nudge paint pellets toward balloons only on near misses; leave the crosshair and wide misses alone.",
+    "source": "lauren"
+  },
+  {
+    "id": "hit-confirmation",
+    "term": "Hit confirmation",
+    "group": "Aim and impact",
+    "cues": [
+      "did my hit count",
+      "tell me when I connect",
+      "hit marker",
+      "give me a ping on contact"
+    ],
+    "meaning": "A cue tells the player that a hit actually registered, rather than just that they pressed the button.",
+    "before": "A paint splash sounds the same on a scoring plate and the wall.",
+    "after": "Only the scoring plate adds a short tick on contact.",
+    "brief": "Add a tick when the scoring plate registers a hit; keep misses silent and scoring unchanged.",
+    "source": "lauren"
+  },
+  {
+    "id": "sound-occlusion",
+    "term": "Sound occlusion",
+    "group": "Sound",
+    "cues": [
+      "muffle sound behind walls",
+      "hear it through a closed door",
+      "the radio sounds too clear from outside"
+    ],
+    "meaning": "A barrier between a sound and the listener makes it quieter or muffled.",
+    "before": "The radio's cymbals sound crisp on either side of the kitchen door.",
+    "after": "Closing the door dulls the cymbals; opening it brings them back.",
+    "brief": "Muffle the kitchen radio through the closed door; keep its open-door volume unchanged.",
+    "source": "lauren"
+  },
+  {
+    "id": "audio-prioritization",
+    "term": "Audio prioritization",
+    "group": "Sound",
+    "cues": [
+      "important sounds get cut off",
+      "too many sounds at once",
+      "don't drop the warning beep",
+      "sound priority"
+    ],
+    "meaning": "When only so many sounds can play, the game keeps the ones the player needs most.",
+    "before": "A roomful of clattering coins uses every sound slot and the timer beep vanishes.",
+    "after": "One coin drops out so the beep can play.",
+    "brief": "Give the timer beep priority over coin clinks when sound slots fill; keep normal volumes unchanged.",
+    "source": "lauren"
+  },
+  {
+    "id": "audio-ducking",
+    "term": "Audio ducking",
+    "group": "Sound",
+    "cues": [
+      "turn the music down when someone talks",
+      "the voice gets buried",
+      "dip the background under dialogue",
+      "lower the mix for announcements"
+    ],
+    "meaning": "One sound temporarily lowers another so the important one can be heard.",
+    "before": "The conductor's announcement competes with the station band.",
+    "after": "The band dips during the announcement and returns when it ends.",
+    "brief": "Dip the band under station announcements and ease it back afterward; leave footsteps alone.",
+    "source": "lauren"
+  },
+  {
+    "id": "silhouette-readability",
+    "term": "Silhouette readability",
+    "group": "Reading a scene",
+    "cues": [
+      "tell them apart in shadow",
+      "the characters look alike from far away",
+      "recognizable outline",
+      "can I read the pose"
+    ],
+    "meaning": "A shape or pose is clear enough to recognize without color or fine detail.",
+    "before": "The cook and the captain look identical at the far end of the pier.",
+    "after": "The cook's tall hat stands out beside the captain's wide brim.",
+    "brief": "Change the cook's hat outline at gameplay distance; keep the colors and collision shape unchanged.",
+    "source": "lauren"
+  },
+  {
+    "id": "visual-weenies",
+    "term": "Visual weenies",
+    "group": "Reading a scene",
+    "cues": [
+      "landmark to walk toward",
+      "something in the distance catches my eye",
+      "guide me without an arrow",
+      "navigation magnet"
+    ],
+    "meaning": "A visible landmark draws the player toward a place without telling them which turns to take.",
+    "before": "At the village fork, both roads disappear behind houses.",
+    "after": "A windmill turns above the roofs on the market road.",
+    "brief": "Show the market windmill from the fork; leave both routes open and add no map marker.",
+    "source": "lauren"
+  },
+  {
+    "id": "sightlines",
+    "term": "Sightlines",
+    "group": "Reading a scene",
+    "cues": [
+      "can't see what's ahead",
+      "line of sight",
+      "let me spot the exit from here",
+      "blocked view down the hall"
+    ],
+    "meaning": "The clear paths along which a player can see between places in a scene.",
+    "before": "A tall shelf hides the ferry sign from the station entrance.",
+    "after": "A gap beside the shelf frames the sign from the doorway.",
+    "brief": "Move one shelf to reveal the ferry sign from the entrance; keep the doorway and walking route unchanged.",
+    "source": "lauren"
+  },
+  {
+    "id": "air-strafing",
+    "term": "Air strafing",
+    "group": "Movement",
+    "cues": [
+      "steer sideways in midair",
+      "curve my jump left",
+      "slide sideways while airborne",
+      "adjust where I land"
+    ],
+    "meaning": "Sideways movement input changes your path while you're off the ground.",
+    "before": "Jumping toward the train commits the courier to one landing spot.",
+    "after": "Holding left in flight shifts the landing toward the next door.",
+    "brief": "Allow modest sideways steering during the train jump; keep takeoff speed and jump height unchanged.",
+    "source": "lauren"
+  },
+  {
+    "id": "momentum-preservation",
+    "term": "Momentum preservation",
+    "group": "Movement",
+    "cues": [
+      "carry my speed through the jump",
+      "don't kill my speed on takeoff",
+      "keep moving after the slide",
+      "carry the run into the air"
+    ],
+    "meaning": "Speed built up in one move carries into the next instead of resetting at the transition.",
+    "before": "The skater rolls fast down a ramp but slows to walking pace on takeoff.",
+    "after": "The skater leaves the lip with the speed built on the ramp.",
+    "brief": "Carry the skater's horizontal speed into takeoff; keep gravity and top speed unchanged.",
+    "source": "lauren"
+  },
+  {
+    "id": "coyote-time",
+    "term": "Coyote time",
+    "group": "Movement",
+    "cues": [
+      "jump just after leaving the ledge",
+      "I pressed jump too late at the edge",
+      "my feet just left the platform",
+      "late ledge jump"
+    ],
+    "meaning": "For a moment after walking off an edge, the game still accepts a ground jump.",
+    "before": "A runner steps past the roof edge, taps jump and falls.",
+    "after": "The same slightly late tap launches the usual jump.",
+    "brief": "Allow one ground jump for a short beat after walking off a ledge; don't add a second jump after takeoff.",
+    "source": "lauren"
+  },
+  {
+    "id": "input-buffering",
+    "term": "Input buffering",
+    "group": "Movement",
+    "cues": [
+      "remember my next move",
+      "queued button press",
+      "I pressed dodge before the turn ended",
+      "the next action gets eaten"
+    ],
+    "meaning": "The game briefly remembers an early button press and uses it when the requested move becomes available.",
+    "before": "A dodge tapped during the last beat of a spin disappears.",
+    "after": "The spin ends and that tap triggers one dodge.",
+    "brief": "Remember one dodge tapped near the end of a spin; discard older taps and don't cancel the spin.",
+    "source": "lauren"
+  },
+  {
+    "id": "40-second-rule",
+    "term": "40-second rule",
+    "group": "World and encounters",
+    "cues": [
+      "long stretches of nothing",
+      "space out things to discover",
+      "open world feels empty between stops",
+      "something to find along the road"
+    ],
+    "meaning": "An open-world pacing guideline: aim for something worth noticing roughly every forty seconds of travel, not a mandatory timer.",
+    "before": "The walk from the inn to the mill has no reason to look up.",
+    "after": "Partway along, a broken cart hints at a path into the reeds.",
+    "brief": "Walk the mill road at normal pace and place one discovery in its quiet stretch; don't put the whole map on a timer.",
+    "source": "lauren"
+  },
+  {
+    "id": "systemic-interactions",
+    "term": "Systemic interactions",
+    "group": "World and encounters",
+    "cues": [
+      "let the rules work together",
+      "make objects affect each other",
+      "let me solve it another way",
+      "emergent puzzle"
+    ],
+    "meaning": "Separate rules combine to produce results the designer needn't script one by one.",
+    "before": "Only the labeled puzzle crate can hold down a floor switch.",
+    "after": "Any object heavy enough works, including a pot filled with water.",
+    "brief": "Make the courtyard switch respond to weight; keep its threshold and door destination fixed.",
+    "source": "lauren"
+  },
+  {
+    "id": "ai-director",
+    "term": "AI director",
+    "group": "World and encounters",
+    "cues": [
+      "give me a breather after a tough wave",
+      "adapt the next encounter",
+      "pace the crowds around the player",
+      "dynamic encounter pacing"
+    ],
+    "meaning": "A system watches how a session is going and adjusts when or where the next challenge appears.",
+    "before": "A new swarm arrives on schedule while the team is still picking each other up.",
+    "after": "After a rough wave the next swarm waits, giving the team time to regroup.",
+    "brief": "Let the wave scheduler delay the next group after a rough encounter; keep each creature's stats fixed.",
+    "source": "lauren"
+  },
+  {
+    "id": "invisible-tutorial",
+    "term": "Invisible tutorial",
+    "group": "World and encounters",
+    "cues": [
+      "teach by doing",
+      "show me without a popup",
+      "introduce the mechanic safely",
+      "learn it in the level"
+    ],
+    "meaning": "The layout gives the player a safe first use of a skill before asking them to rely on it.",
+    "before": "A rope first appears over a pit, with a paragraph explaining how to swing.",
+    "after": "The first rope hangs over grass; the next one crosses the pit.",
+    "brief": "Place one practice rope above safe ground before the gap; keep later swings and controls unchanged.",
+    "source": "lauren"
+  },
+  {
+    "id": "weight-transfer",
+    "term": "Weight transfer",
+    "group": "Driving and physics",
+    "cues": [
+      "car nose dips when braking",
+      "lean into the turn",
+      "weight shifts to the outside wheels"
+    ],
+    "meaning": "Braking, speeding up or turning shifts the load between wheels; the body may visibly pitch or lean.",
+    "before": "The delivery van stays level when it brakes at the gate.",
+    "after": "The nose dips as the front suspension takes more load.",
+    "brief": "Show the van settling onto its front wheels under braking; keep stopping distance unchanged.",
+    "source": "lauren"
+  },
+  {
+    "id": "drift-forgiveness",
+    "term": "Drift forgiveness",
+    "group": "Driving and physics",
+    "cues": [
+      "help me catch a slide",
+      "don't spin out on a tiny mistake",
+      "give me time to straighten the car",
+      "recover from oversteer"
+    ],
+    "meaning": "A small allowance helps the driver recover a slide when their steering correction is a little late.",
+    "before": "Straightening a beat late sends the kart into a full spin.",
+    "after": "The same near miss lets the kart catch grip and finish the turn.",
+    "brief": "Help the kart regain grip on a slightly late correction; leave wide spins and straight-line speed alone.",
+    "source": "lauren"
+  },
+  {
+    "id": "active-ragdolls",
+    "term": "Active ragdolls",
+    "group": "Driving and physics",
+    "cues": [
+      "stumble but try to stay upright",
+      "floppy body still tries to stand",
+      "physics puppet",
+      "react to a bump without going limp"
+    ],
+    "meaning": "Physics moves the body while the character still tries to hold or recover a pose.",
+    "before": "A bumped mascot drops like a loose suit and lies still.",
+    "after": "Its knees buckle, then push back toward a standing pose.",
+    "brief": "Let the mascot's legs try to recover after a small bump; keep big falls and the walk cycle unchanged.",
+    "source": "lauren"
+  },
+  {
+    "id": "rubber-banding",
+    "term": "Rubber banding",
+    "group": "Driving and physics",
+    "cues": [
+      "help the last racer catch up",
+      "catch-up assist",
+      "don't let the leader disappear",
+      "tighten the racing pack"
+    ],
+    "meaning": "In race design, competitors get help or resistance based on position so the pack stays closer. This is different from network snapback.",
+    "before": "One early spin leaves the rival kart alone for the whole lap.",
+    "after": "Far behind, the rival gains a little speed until it rejoins the pack.",
+    "brief": "Give trailing rival karts a capped catch-up boost; leave player handling and close races unchanged.",
+    "source": "lauren"
+  },
+  {
+    "id": "diegetic-ui",
+    "term": "Diegetic UI",
+    "group": "Interface and rewards",
+    "cues": [
+      "put the gauge on the backpack",
+      "show health on the suit",
+      "information inside the world",
+      "no floating HUD"
+    ],
+    "meaning": "Information appears on something that belongs to the character's world rather than only on a screen overlay.",
+    "before": "An oxygen number sits in the corner of the screen.",
+    "after": "The same reading appears on the diver's wrist gauge.",
+    "brief": "Put the oxygen reading on the wrist gauge; keep the same values and low-air warning.",
+    "source": "lauren"
+  },
+  {
+    "id": "loot-gradient",
+    "term": "Loot gradient",
+    "group": "Interface and rewards",
+    "cues": [
+      "better finds deeper in",
+      "rewards get richer as I explore",
+      "make risky areas worth searching"
+    ],
+    "meaning": "The kind or quality of things you find changes across areas, often improving with risk or distance.",
+    "before": "The cave mouth and its deepest shaft both yield plain quartz.",
+    "after": "Quartz stays near the mouth; the deep shaft sometimes yields opal.",
+    "brief": "Increase the share of opal in the deep shaft only; keep the number of finds per trip fixed.",
+    "source": "lauren"
+  },
+  {
+    "id": "variable-ratio-rewards",
+    "term": "Variable ratio rewards",
+    "group": "Interface and rewards",
+    "cues": [
+      "not every search gives a prize",
+      "reward after a changing number of tries",
+      "unpredictable reward count"
+    ],
+    "meaning": "A reward follows a changing number of attempts, rather than appearing after every fixed count or time interval.",
+    "before": "A shell appears on exactly every third sift of sand.",
+    "after": "One shell appears after two sifts and the next after four.",
+    "brief": "Vary the number of sifts between bonus shells; keep ordinary shells predictable and don't tie sifts to purchases.",
+    "source": "lauren"
+  },
+  {
+    "id": "pity-timer",
+    "term": "Pity timer",
+    "group": "Interface and rewards",
+    "cues": [
+      "guarantee a drop after enough misses",
+      "stop a long unlucky streak",
+      "bad luck protection"
+    ],
+    "meaning": "A rule improves the odds or guarantees a reward after repeated misses.",
+    "before": "A collector can check nest after nest without ever finding a blue feather.",
+    "after": "After nine empty checks, the next nest guarantees a blue feather.",
+    "brief": "Guarantee a blue feather in the next nest after nine misses; reset the count on a find and leave other drops alone.",
+    "source": "lauren"
+  },
+  {
+    "id": "economy-sink",
+    "term": "Economy sink",
+    "group": "Interface and rewards",
+    "cues": [
+      "coins pile up with nothing to buy",
+      "take money out of circulation",
+      "give me a reason to spend spare tickets"
+    ],
+    "meaning": "An expense removes currency or items from the game rather than passing them to another player.",
+    "before": "After buying a boat, the fisher's coins accumulate forever.",
+    "after": "Repainting the boat costs coins that leave the economy.",
+    "brief": "Offer optional boat repaints for spare coins; keep boat performance and fishing income unchanged.",
+    "source": "lauren"
+  },
+  {
+    "id": "encumbrance",
+    "term": "Encumbrance",
+    "group": "Interface and rewards",
+    "cues": [
+      "heavy backpack slows me",
+      "carry weight",
+      "too much stuff to sprint"
+    ],
+    "meaning": "Carrying enough weight changes what the character can do, even if there are still empty bag slots.",
+    "before": "A courier with ten bricks runs as fast as one carrying a letter.",
+    "after": "The brick load pushes the courier past the weight limit and slows the run.",
+    "brief": "Slow the courier only above the carry-weight limit; keep the slot count and light-load speed unchanged.",
+    "source": "lauren"
+  },
+  {
+    "id": "one-shot-protection",
+    "term": "One-shot protection",
+    "group": "Interface and rewards",
+    "cues": [
+      "survive one huge hit from full health",
+      "don't lose all my hearts at once",
+      "leave me on one heart"
+    ],
+    "meaning": "Under a stated condition, one otherwise fatal hit leaves a small amount of health instead.",
+    "before": "A full-health explorer loses every heart to a falling boulder.",
+    "after": "At full health the boulder leaves one heart; another hit can still end the run.",
+    "brief": "Leave one heart when a single hit would empty a full meter; don't protect later hits at low health.",
+    "source": "lauren"
+  },
+  {
+    "id": "anticipation",
+    "term": "Anticipation",
+    "group": "Animation",
+    "cues": [
+      "wind up before the swing",
+      "pull the fist back before the punch",
+      "bend the knees before takeoff",
+      "give me a tell before it moves",
+      "show the windup"
+    ],
+    "meaning": "A small preparatory pose lets you read the bigger action that's about to happen.",
+    "before": "The bell ringer's hand goes straight from rest to striking the bell.",
+    "after": "The wrist draws back first, so you can see the strike coming.",
+    "brief": "Draw the wrist back during the existing lead-in to the bell strike; keep the contact frame and swing length unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id": "follow-through",
+    "term": "Follow-through",
+    "group": "Animation",
+    "cues": [
+      "scarf keeps swinging after I stop",
+      "let loose parts settle",
+      "trailing motion",
+      "don't stop the tail all at once"
+    ],
+    "meaning": "Looser parts finish moving after the main body comes to a stop.",
+    "before": "The fox stops and its tail freezes in mid-swing.",
+    "after": "The fox stops on the same spot while the tail swings past and settles.",
+    "brief": "Let the tail settle after the fox stops; leave the feet and stop distance unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id": "squash-and-stretch",
+    "term": "Squash and stretch",
+    "group": "Animation",
+    "cues": [
+      "flatten the ball on landing",
+      "stretch on takeoff",
+      "give the bounce some spring",
+      "squish it on impact"
+    ],
+    "meaning": "A shape briefly compresses or lengthens to show force and speed, usually keeping its apparent volume.",
+    "before": "A rubber ball stays perfectly round as it lands.",
+    "after": "At contact it briefly flattens and widens before springing back.",
+    "brief": "Squash the visible ball at contact and stretch it on rebound; keep its collision shape and bounce height fixed.",
+    "source": "ziwen"
+  },
+  {
+    "id": "inverse-kinematics",
+    "term": "Inverse kinematics",
+    "group": "Animation",
+    "cues": [
+      "keep the feet planted on stairs",
+      "foot planting",
+      "bend the elbow to reach the handle",
+      "hand IK"
+    ],
+    "meaning": "Choose where a hand or foot should land and let the joints in between bend to reach it.",
+    "before": "The left boot floats above a low step in the walk pose.",
+    "after": "The ankle meets the step as the knee bends to fit.",
+    "brief": "Plant the left boot on the step with a leg target; keep the walking path and step height unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id": "hit-stop",
+    "term": "Hit stop",
+    "group": "Aim and impact",
+    "cues": [
+      "freeze for a split second on impact",
+      "tiny pause when the punch lands",
+      "make the hit hang for a frame",
+      "hitstop",
+      "pause both fighters on contact"
+    ],
+    "meaning": "A very short pause at contact lets the eye register the hit before the motion continues.",
+    "before": "The mallet touches the toy drum and immediately rebounds.",
+    "after": "Mallet and drum hold at contact for a blink, then rebound as before.",
+    "brief": "Hold the mallet and drum for two frames on contact; keep the approach, rebound distance and background motion unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id": "knockback",
+    "term": "Knockback",
+    "group": "Aim and impact",
+    "cues": [
+      "push them back when hit",
+      "enemy flies away on contact",
+      "send the target sliding",
+      "recoil away from the impact"
+    ],
+    "meaning": "A hit physically moves its recipient away from the point of impact.",
+    "before": "The bumper flashes on contact but the puck stays put.",
+    "after": "The same touch sends the puck sliding away from the bumper.",
+    "brief": "Push the puck a short distance away from the bumper on contact; don't add a freeze or change the score.",
+    "source": "studio"
+  },
+  {
+    "id": "jump-buffering",
+    "term": "Jump buffering",
+    "group": "Movement",
+    "cues": [
+      "I pressed jump just before landing",
+      "jump a little early before touching down",
+      "remember my jump until my feet hit",
+      "queue the next hop"
+    ],
+    "meaning": "The game saves a jump tapped just before landing and uses it once the feet touch down.",
+    "before": "A tap just above the floor disappears; the runner lands and stands still.",
+    "after": "The same early tap starts one normal jump on landing.",
+    "brief": "Save one jump tap just before touchdown and use it on landing; don't extend the late-jump window at ledges.",
+    "source": "celeste"
+  },
+  {
+    "id": "jump-corner-correction",
+    "term": "Jump corner correction",
+    "group": "Movement",
+    "cues": [
+      "my head clips the corner",
+      "snagged on the edge of the ceiling",
+      "nudge past an overhead lip",
+      "bonk my head on a block edge"
+    ],
+    "meaning": "If a rising character barely clips the side of an overhead corner, a tiny sideways adjustment lets the jump continue.",
+    "before": "One pixel of cap catches the underside of a shelf and ends the jump.",
+    "after": "The cap slips past the shelf edge; a jump into its middle still stops.",
+    "brief": "Nudge the jumper sideways only for a slight overhead corner clip; keep solid ceilings and jump height unchanged.",
+    "source": "celeste"
+  },
+  {
+    "id": "variable-jump-height",
+    "term": "Variable jump height",
+    "group": "Movement",
+    "cues": [
+      "tap for a short hop",
+      "hold jump to go higher",
+      "let go early for a low jump"
+    ],
+    "meaning": "How long the player holds jump affects how high the jump goes.",
+    "before": "A quick tap and a long press both carry the frog over a tall reed.",
+    "after": "A tap clears a pebble; holding jump still clears the reed.",
+    "brief": "Cut the frog's rise when jump is released early; keep full-hold height and sideways speed unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id": "apex-hang",
+    "term": "Apex hang",
+    "group": "Movement",
+    "cues": [
+      "linger at the top of the jump",
+      "float for a moment at the peak",
+      "soften the turnaround before falling"
+    ],
+    "meaning": "The character spends a little longer near the highest point before falling.",
+    "before": "The acrobat starts dropping almost as soon as she reaches the banner.",
+    "after": "At the same height she hangs beside the banner for a beat.",
+    "brief": "Ease gravity near the top of the acrobat's jump; keep the peak height and the rest of the fall unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id": "camera-lead",
+    "term": "Camera lead",
+    "group": "Camera",
+    "cues": [
+      "show more of what's ahead",
+      "look ahead while running",
+      "the camera centers me too much",
+      "see where I'm heading"
+    ],
+    "meaning": "The camera frames extra space in the direction the character is moving.",
+    "before": "A runner stays centered, with half the view behind them.",
+    "after": "Running right moves the framing right, revealing the next hurdle earlier.",
+    "brief": "Lead the runner's camera a little in the travel direction; keep zoom and movement speed unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id": "camera-damping",
+    "term": "Camera damping",
+    "group": "Camera",
+    "cues": [
+      "smooth the camera following me",
+      "the view snaps when I turn",
+      "ease into the follow",
+      "stop the camera jerking"
+    ],
+    "meaning": "The camera eases toward a new position rather than snapping to it immediately.",
+    "before": "Each short step jerks the market stall behind the runner sideways on screen.",
+    "after": "The runner still steps sharply while the view glides into place.",
+    "brief": "Ease the follow camera into position after short steps; don't delay player input or change the zoom.",
+    "source": "ziwen"
+  },
+  {
+    "id": "screen-shake",
+    "term": "Screen shake",
+    "group": "Camera",
+    "cues": [
+      "shake the view on landing",
+      "small camera jolt",
+      "make the screen rumble",
+      "camera trauma"
+    ],
+    "meaning": "A brief shake moves the view to suggest force without moving the objects in the world.",
+    "before": "A giant crate hits the floor; the view stays still.",
+    "after": "The view jolts once and settles, with the crate in the same place.",
+    "brief": "Add a small optional camera jolt for the giant crate landing only; respect reduced-motion settings and keep collisions unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id": "bloom",
+    "term": "Bloom",
+    "group": "Camera",
+    "cues": [
+      "glow around bright signs",
+      "soft halo on the lamp",
+      "light bleeds past the neon edge"
+    ],
+    "meaning": "Bright parts of an image spread a soft halo into nearby pixels; the halo itself doesn't light the room.",
+    "before": "At night the sign's bright letters have hard, clean edges.",
+    "after": "A faint glow spreads just beyond each bright letter.",
+    "brief": "Give the bright sign a narrow bloom halo; keep its text readable and the alley lighting unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id": "beveled-edges",
+    "term": "Beveled edges",
+    "group": "Materials and light",
+    "cues": [
+      "soften the razor sharp edges",
+      "catch a highlight along the rim",
+      "round off the box corners",
+      "chamfer the prop"
+    ],
+    "meaning": "A small sloped or rounded strip replaces a sharp mesh edge so it can catch light.",
+    "before": "A Blender crate has a knife-sharp rim with no visible highlight.",
+    "after": "A narrow strip along the rim catches the same overhead light.",
+    "brief": "Bevel just the crate's outer rim in Blender; keep the footprint and the engine collision box unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id": "normal-mapping",
+    "term": "Normal mapping",
+    "group": "Materials and light",
+    "cues": [
+      "raised detail without extra polygons",
+      "fake tiny dents with light",
+      "make the grooves catch highlights",
+      "surface bump detail"
+    ],
+    "meaning": "A texture changes how light appears to hit small details without changing the outline of the mesh.",
+    "before": "Under a moving lamp, painted screw heads on a panel stay flat.",
+    "after": "The screw heads pick up shifting highlights while the panel outline stays straight.",
+    "brief": "Add a normal map for the panel's screw heads; keep the mesh, outline and collision unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id": "roughness",
+    "term": "Roughness",
+    "group": "Materials and light",
+    "cues": [
+      "make the metal less mirror shiny",
+      "dull the reflections",
+      "polished versus matte",
+      "painted wood looks like plastic"
+    ],
+    "meaning": "Roughness controls how crisp or spread out a surface's reflections look.",
+    "before": "The painted stool reflects a window as a sharp rectangle.",
+    "after": "The same window becomes a broad soft patch on the seat.",
+    "brief": "Raise roughness on the stool's painted seat; keep its color, metal setting and room lights fixed.",
+    "source": "ziwen"
+  },
+  {
+    "id": "ambient-occlusion",
+    "term": "Ambient occlusion",
+    "group": "Materials and light",
+    "cues": [
+      "darken the little creases",
+      "soft shadow where surfaces meet",
+      "corners look flat",
+      "contact darkening"
+    ],
+    "meaning": "A shading effect darkens tight spaces where nearby surfaces block some of the surrounding light.",
+    "before": "The carved lettering on a Blender plaque looks as bright inside each groove as outside.",
+    "after": "The groove bottoms darken slightly while the flat face stays bright.",
+    "brief": "Add subtle ambient occlusion in the plaque's grooves; keep the key light and base paint unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id": "decals",
+    "term": "Decals",
+    "group": "Materials and light",
+    "cues": [
+      "put a sticker on the wall",
+      "paint a mark without changing the whole texture",
+      "stamp a number on one crate"
+    ],
+    "meaning": "A small image sits on a surface independently of its main material.",
+    "before": "Every crate using the shared wood material shows the same bare side.",
+    "after": "One crate wears a shipping stamp while the others stay bare.",
+    "brief": "Place a shipping-stamp decal on one Unreal crate; don't edit the shared wood material.",
+    "source": "ziwen"
+  },
+  {
+    "id": "volumetric-fog",
+    "term": "Volumetric fog",
+    "group": "Materials and light",
+    "cues": [
+      "see beams in the mist",
+      "light shafts in dusty air",
+      "make the light visible between the trees"
+    ],
+    "meaning": "Light scatters through a volume of haze, making the air itself visible.",
+    "before": "A slatted window lights stripes on the floor but nothing between window and floor.",
+    "after": "The same stripes become visible as shafts in the dusty room.",
+    "brief": "Add light haze to the Unreal attic so the shafts read; keep the window shape and outdoor visibility unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id": "level-of-detail",
+    "term": "Level of detail",
+    "group": "Scene performance",
+    "cues": [
+      "simplify distant trees",
+      "use fewer triangles far away",
+      "LOD models",
+      "switch to a cheaper mesh at a distance"
+    ],
+    "meaning": "A distant object uses a simpler version when fine detail would be too small to see.",
+    "before": "A faraway pine still draws individual needle clusters.",
+    "after": "Across the lake it uses a simpler crown; up close the clusters return.",
+    "brief": "Use a simpler mesh for distant pines in the Godot lake scene; keep close silhouettes and collision unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id": "instancing",
+    "term": "Instancing",
+    "group": "Scene performance",
+    "cues": [
+      "repeat the same tree cheaply",
+      "draw lots of identical props together",
+      "reuse one mesh across the crowd",
+      "fewer draw calls for the fence"
+    ],
+    "meaning": "Many copies share one mesh and can be drawn together, while each keeps its own position and rotation.",
+    "before": "The Godot orchard draws matching apple trees one by one.",
+    "after": "A MultiMesh draws the same row of trees together in their original places.",
+    "brief": "Instance the matching orchard trees together; keep their positions, materials and gameplay triggers unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id": "global-illumination",
+    "term": "Global illumination",
+    "group": "Lighting",
+    "cues": ["bounce sunlight into the dark hallway", "light from the red wall should tint the room", "let indirect light reach behind the pillar"],
+    "meaning": "Light reflects from one surface onto another, filling shadows and sometimes carrying color with it.",
+    "before": "Sunlight hits a red wall. The shaded side of the white pillar beside it stays gray.",
+    "after": "The same sun hits the wall; reflected light gives the shaded pillar a faint red tint.",
+    "brief": "Let the lit wall cast a subtle indirect tint onto nearby surfaces; keep the sun, exposure and base material colors unchanged.",
+    "source": "ziwen"
+  },
+  {
+    "id":"low-key-lighting", "term":"Low-key lighting", "group":"Lighting",
+    "cues":["deep shadows on one side of the face", "less fill on the shadow side", "make the cheek fall into darkness"],
+    "meaning":"Use one strong main light and little fill so parts of the subject fall into deep shadow.",
+    "before":"Both cheeks are evenly lit; the face looks flat.", "after":"One cheek catches the main light while the other falls into shadow; the eyes still read.",
+    "brief":"Light the subject from one side and reduce fill on the shadow side; keep the face readable and leave camera, exposure and materials unchanged.", "source":"studio"
+  },
+  {
+    "id":"rim-lighting", "term":"Rim lighting", "group":"Lighting",
+    "cues":["a bright edge on the shoulders", "separate the character from the dark background", "backlight the outline of the subject"],
+    "meaning":"Light the subject from behind and to one side so a bright edge separates it from the background.",
+    "before":"A dark jacket disappears against the back wall.", "after":"A thin line of light catches the shoulder; the front of the jacket stays dark.",
+    "brief":"Place a backlight to catch the subject’s silhouette without washing out the front; keep exposure, materials and camera fixed.", "source":"studio"
+  }
+]
